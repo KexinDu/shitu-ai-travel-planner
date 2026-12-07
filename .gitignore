@@ -1,0 +1,12 @@
+dist/
+.env
+.env.*
+!.env.example
+node_modules/
+.travel-data/
+output/
+.wrangler/
+.dev.vars*
+*.log
+*.pdf
+*.docx

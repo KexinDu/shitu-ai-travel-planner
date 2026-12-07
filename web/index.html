@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="从笔记里收藏真正想体验的片段，再按自己的预算和节奏规划行程。">
+<title>拾途 · 从笔记到出发</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23203d36'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='19' fill='white'%3E%E6%8B%BE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="./journey-editorial.css">
+<link rel="stylesheet" href="./journal.css" media="print">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header class="mast"><div class="mast-inner"><a class="brand" href="./index.html"><span class="mark" aria-hidden="true">拾</span>拾途</a><span class="tagline">从笔记到出发</span><nav class="home-nav" aria-label="工作台导航"><a href="#recent-plans">我的旅行计划</a><a href="#material-library">素材箱</a></nav><button id="settings" class="quiet" type="button">数据与服务</button><button id="workbench-home" type="button" hidden>返回工作台</button></div></header>
+<main>
+  <section class="intro" aria-labelledby="intro-title">
+    <div class="intro-cover">
+      <div class="intro-media"></div>
+      <div class="intro-copy">
+        <p class="intro-kicker" lang="en">Shitu Travel Studio</p>
+        <h1 id="intro-title"><span>让旅行灵感，</span><span>成为真实的旅程。</span></h1>
+        <p>拾途旅行工作台，把心动片段排进行程。</p>
+      </div>
+    </div>
+    <div id="intro-action" aria-label="当前旅行计划"></div>
+  </section>
+  <section class="home-workflow" aria-labelledby="workflow-heading">
+    <h2 id="workflow-heading">从笔记到出发</h2>
+    <ol>
+      <li><div><h3>收集灵感</h3><small lang="en">Discover</small><p>留下笔记里想用的那一段。</p></div></li>
+      <li><div><h3>整理素材</h3><small lang="en">Collect</small><p>把想去和想住的地方归到一处。</p></div></li>
+      <li><div><h3>规划旅程</h3><small lang="en">Design</small><p>安排每天去哪、每晚住哪。</p></div></li>
+      <li><div><h3>生成攻略</h3><small lang="en">Create</small><p>比较方案，带走一份旅行手册。</p></div></li>
+    </ol>
+    <section class="home-examples" aria-labelledby="examples-heading">
+      <h2 id="examples-heading">目的地精选</h2>
+      <div id="examples" class="home-example-layout"></div>
+    </section>
+  </section>
+  <div id="plan-context" class="plan-context" hidden></div>
+  <nav id="steps" aria-label="规划步骤"></nav>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <div id="workspace"></div>
+</main>
+<dialog id="dialog"><div id="dialog-content"></div></dialog>
+<footer>拾途 · 从笔记到出发</footer>
+</body>
+</html>

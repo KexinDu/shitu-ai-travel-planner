@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "拾途 · 旅行片段",
+  "description": "收藏小红书笔记里的片段、图片和评论，再规划旅行。",
+  "version": "0.7.4",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "contextMenus", "storage", "sidePanel", "alarms", "unlimitedStorage"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*", "https://*.xhscdn.com/*"],
+  "background": { "service_worker": "background.mjs", "type": "module" },
+  "action": { "default_title": "打开拾途侧栏" },
+  "side_panel": { "default_path": "panel.html" },
+  "content_scripts": [{
+    "matches": ["https://hotels.ctrip.com/*"],
+    "js": ["ctrip-selection.js"],
+    "run_at": "document_idle"
+  }, {
+    "matches": ["https://www.xiaohongshu.com/*", "https://xiaohongshu.com/*"],
+    "js": ["selection.js"],
+    "run_at": "document_idle"
+  }]
+}

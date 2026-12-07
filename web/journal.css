@@ -1,0 +1,142 @@
+@page {
+  size: A4 portrait;
+  margin: 15mm 17mm 17mm;
+  @top-left { content: "拾途  /  SHITU TRAVEL JOURNAL"; font: 8pt system-ui, sans-serif; color: #52645a; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt system-ui, sans-serif; color: #52645a; }
+}
+
+@page journal-cover {
+  @top-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+@media print {
+  body:has(.print-journal) .guide-screen,
+  body:has(.print-journal) .plan-context,
+  body:has(.print-journal) .home-workflow { display: none !important; }
+  .print-journal {
+    display: block;
+    --journal-green: #203d32;
+    --journal-paper: #f1eee5;
+    --journal-sand: #b69b78;
+    color: #333630;
+    font: 10pt/1.55 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    overflow-wrap: anywhere;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .print-journal h1, .print-journal h2 {
+    font-family: Georgia, "Songti SC", SimSun, serif;
+    color: var(--journal-green);
+    margin: 0;
+    letter-spacing: 0;
+  }
+  .print-journal h2 {
+    font-size: 23pt;
+    border-bottom: 1pt solid var(--journal-sand);
+    padding-bottom: 2mm;
+    margin-bottom: 4mm;
+    break-after: avoid;
+  }
+  .print-journal h3 {
+    margin: 0 0 1mm;
+    font: 700 12pt/1.4 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    color: var(--journal-green);
+    break-after: avoid;
+  }
+  .print-journal a { color: #264e43; }
+  .journal-note { margin: 1mm 0 0; font-size: 9pt; color: #435048; }
+  .journal-cover {
+    page: journal-cover;
+    display: flex;
+    flex-direction: column;
+    min-height: 245mm;
+    padding: 10mm 11mm;
+    background: var(--journal-paper);
+  }
+  .journal-mast { display: flex; justify-content: space-between; gap: 4mm; padding-bottom: 4mm; border-bottom: .75pt solid var(--journal-sand); font-weight: 700; letter-spacing: .09em; color: var(--journal-green); }
+  .journal-cover-title { margin: 12mm 0 8mm; }
+  .journal-city-en { margin-bottom: 1mm; color: #725b40; font-size: 10pt; font-weight: 700; letter-spacing: .2em; }
+  .journal-cover h1 { font-size: 51pt; line-height: 1.1; }
+  .journal-cover-visual { margin-bottom: 8mm; }
+  .journal-cover-placeholder { display: grid; place-items: center; height: 117mm; color: var(--journal-paper); background: var(--journal-green); font: 44pt Georgia, SimSun, serif; }
+  .journal-cover-visual:has(.journal-photo:not([hidden])) .journal-cover-placeholder { display: none; }
+  .journal-cover-meta { margin-top: auto; border-top: .75pt solid var(--journal-sand); padding-top: 5mm; }
+  .journal-cover-dates { color: var(--journal-green); font-size: 15pt; font-weight: 720; }
+  .journal-cover-facts { margin-top: 1mm; font-variant-numeric: tabular-nums; }
+  .journal-photo {
+    margin: 2mm 0 0;
+    break-inside: avoid;
+  }
+  .journal-photo:has(img:not([src])), .journal-photo[hidden] { display: none; }
+  .journal-photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: 43mm; object-fit: contain; }
+  .journal-photo figcaption { display: flex; flex-wrap: wrap; gap: 3mm; font-size: 8pt; }
+  .journal-photo figcaption:empty { display: none; }
+  .journal-cover .journal-photo { margin: 0; }
+  .journal-cover .journal-photo img { width: 100%; height: 117mm; max-height: none; object-fit: cover; }
+  .journal-cover .journal-photo figcaption { margin-top: 2mm; font-size: 7.5pt; }
+  .journal-cover .journal-photo figcaption a { color: #52645a; }
+  .journal-cover-curated .journal-cover-visual { margin: 6mm 0 0; }
+  .journal-cover-curated .journal-photo img, .journal-cover-curated .journal-cover-placeholder { height: 104mm; }
+  .journal-cover-curated .journal-cover-title {
+    margin: 6mm 0 7mm;
+    padding: 6mm 8mm;
+    background: var(--journal-green);
+  }
+  .journal-cover-curated h1 { color: var(--journal-paper); }
+  .journal-cover-curated .journal-city-en { color: #e1c7a5; }
+  .journal-cover-subtitle { color: var(--journal-paper); font-size: 18pt; margin-top: 2mm; }
+  .journal-case-intro {
+    border-inline-start: 1.5pt solid var(--journal-sand);
+    padding-inline-start: 4mm;
+    margin: 0 0 7mm;
+    break-inside: avoid;
+  }
+  .journal-section { break-before: page; }
+  .journal-day, .journal-stays { break-before: auto; margin-top: 7mm; }
+  .journal-day-title { break-after: avoid; break-inside: avoid; }
+  .journal-overview + .journal-day { break-before: page; margin-top: 0; }
+  .journal-overview-intro { break-inside: avoid; margin-bottom: 8mm; }
+  .journal-overview-intro h2 { border: 0; font: 700 10pt/1.5 "Microsoft YaHei", sans-serif; letter-spacing: .12em; padding: 0; margin-bottom: 3mm; }
+  .journal-overview-destination { font: 44pt/1.15 Georgia, SimSun, serif; color: var(--journal-green); }
+  .journal-overview-dates { margin-top: 3mm; font-size: 16pt; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .journal-overview-cost {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 5mm;
+    margin: 0 0 9mm;
+    padding: 5mm 6mm;
+    background: var(--journal-paper);
+    border-top: 1pt solid var(--journal-sand);
+    break-inside: avoid;
+  }
+  .journal-overview-cost > :last-child { border-left: .6pt solid var(--journal-sand); padding-left: 5mm; }
+  .journal-overview-amount { color: var(--journal-green); font-size: 20pt; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .print-journal .journal-route-title { font: 20pt/1.35 Georgia, SimSun, serif; margin-bottom: 2mm; }
+  .journal-overview-day, .journal-stay {
+    break-inside: avoid;
+    padding: 3mm 0;
+    border-bottom: .6pt solid #ded6c6;
+  }
+  .journal-stops { margin: 3mm 0; padding-left: 9mm; }
+  .journal-stops > li {
+    break-inside: avoid;
+    margin: 0;
+    padding: 1.7mm 0 1.7mm 3mm;
+    border-inline-start: 1pt solid var(--journal-sand);
+  }
+  .journal-stops > li::marker { font-weight: 700; color: var(--journal-green); }
+  .journal-fees { margin-top: 5mm; }
+  .journal-fees table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .journal-fees thead { display: table-header-group; }
+  .journal-fees tr { break-inside: avoid; }
+  .journal-fees th, .journal-fees td { text-align: left; vertical-align: top; padding: 1.8mm 2mm; border-bottom: .6pt solid #dddcd3; }
+  .journal-fees th { background: var(--journal-paper); color: var(--journal-green); }
+  .journal-fees :is(th, td):nth-child(2) { width: 25%; font-variant-numeric: tabular-nums; }
+  .journal-fees :is(th, td):nth-child(3) { width: 19%; }
+  .journal-status { display: inline-block; padding: 0 1.3mm; border-radius: 1mm; font-size: 8pt; font-weight: 650; }
+  .journal-sources { break-before: auto; margin-top: 8mm; }
+  .journal-checklist { columns: 2; column-gap: 8mm; font-size: 9pt; color: #435048; }
+  .journal-checklist li { break-inside: avoid; }
+  .journal-sources p { break-inside: avoid; }
+}
